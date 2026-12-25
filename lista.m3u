@@ -1,0 +1,21 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="img/big-buck-bunny.jpg" group-title="Canais de demonstração",Canal Animação
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-logo="img/tears-of-steel.jpg" group-title="Canais de demonstração",Canal Cinema
+https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8
+#EXTINF:-1 tvg-logo="img/big-buck-bunny.jpg" group-title="Filmes livres",Big Buck Bunny
+https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
+#EXTINF:-1 tvg-logo="img/sintel.jpg" group-title="Filmes livres",Sintel
+https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4
+#EXTINF:-1 tvg-logo="img/tears-of-steel.jpg" group-title="Filmes livres",Tears of Steel
+https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4
+#EXTINF:-1 tvg-logo="img/elephants-dream.jpg" group-title="Filmes livres",Elephants Dream
+https://archive.org/download/ElephantsDream/ed_1024.mp4
+#EXTINF:-1 tvg-logo="img/cosmos-laundromat.jpg" group-title="Filmes livres",Cosmos Laundromat
+https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20(1080p).mp4
+#EXTINF:-1 tvg-logo="img/caminandes-1.jpg" group-title="Séries livres",Caminandes S01E01 Llama Drama
+https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
+#EXTINF:-1 tvg-logo="img/caminandes-2.jpg" group-title="Séries livres",Caminandes S01E02 Gran Dillama
+https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
+#EXTINF:-1 tvg-logo="img/caminandes-3.jpg" group-title="Séries livres",Caminandes S01E03 Llamigos
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
