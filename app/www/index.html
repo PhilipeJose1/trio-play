@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Trio Play</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Superfície de vídeo: fica atrás da interface em todas as plataformas -->
+  <div id="surface"></div>
+
+  <main id="login" class="screen" hidden>
+    <div class="brand">
+      <svg class="mark big" viewBox="0 0 48 48" aria-hidden="true"><path class="m-live" d="M8 4l10 5.56v28.88L8 44z"/><path class="m-movie" d="M20 10.67l10 5.55v15.56l-10 5.55z"/><path class="m-series" d="M32 17.33L44 24l-12 6.67z"/></svg>
+      <h1>Trio Play</h1>
+      <p id="connecting" role="status">Conectando…</p>
+    </div>
+    <form id="login-form" class="login" autocomplete="on" novalidate>
+      <h2>Entre com sua playlist</h2>
+      <label for="f-url">URL</label>
+      <input id="f-url" name="url" type="url" inputmode="url" placeholder="https://seudominio.com" autocomplete="url" autocapitalize="none" spellcheck="false" data-focus>
+      <label for="f-user">Login</label>
+      <input id="f-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" data-focus>
+      <label for="f-pass">Senha</label>
+      <input id="f-pass" name="password" type="password" autocomplete="current-password" data-focus>
+      <button id="f-remember" class="check" type="button" role="checkbox" aria-checked="false" data-focus>
+        <span class="box" aria-hidden="true"></span>Manter conectado neste aparelho
+      </button>
+      <p id="login-error" class="error" role="alert"></p>
+      <button id="login-submit" class="primary" type="submit" data-focus>Entrar</button>
+    </form>
+  </main>
+
+  <main id="home" class="screen" hidden>
+    <header class="bar">
+      <div class="logo"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path class="m-live" d="M8 4l10 5.56v28.88L8 44z"/><path class="m-movie" d="M20 10.67l10 5.55v15.56l-10 5.55z"/><path class="m-series" d="M32 17.33L44 24l-12 6.67z"/></svg><span>Trio Play</span></div>
+      <button id="home-continue" class="ghost" type="button" data-kind="continue" data-focus>Continue assistindo</button>
+      <button id="logout" class="ghost" type="button" data-focus>Sair da conta</button>
+    </header>
+    <!-- As três faixas formam, juntas, o símbolo do app -->
+    <nav id="menu" class="menu" aria-label="Menu principal">
+      <button class="panel" type="button" data-kind="live" data-focus>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L100 16.7V83.3L0 100z"/></svg>
+        <span>TV ao vivo</span>
+      </button>
+      <button class="panel" type="button" data-kind="movie" data-focus>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16.7L100 33.3V66.7L0 83.3z"/></svg>
+        <span>Filmes</span>
+      </button>
+      <button class="panel" type="button" data-kind="series" data-focus>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 33.3L100 50L0 66.7z"/></svg>
+        <span>Séries</span>
+      </button>
+    </nav>
+  </main>
+
+  <main id="catalog" class="screen" hidden>
+    <header class="bar">
+      <button id="to-home" class="logo" type="button" data-focus><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path class="m-live" d="M8 4l10 5.56v28.88L8 44z"/><path class="m-movie" d="M20 10.67l10 5.55v15.56l-10 5.55z"/><path class="m-series" d="M32 17.33L44 24l-12 6.67z"/></svg><span>Início</span></button>
+      <button id="back" class="ghost" type="button" data-focus hidden>Voltar</button>
+      <nav id="tabs" class="tabs" aria-label="Seções">
+        <button type="button" data-kind="live" data-focus>TV ao vivo</button>
+        <button type="button" data-kind="movie" data-focus>Filmes</button>
+        <button type="button" data-kind="series" data-focus>Séries</button>
+        <button type="button" data-kind="continue" data-focus>Continue assistindo</button>
+      </nav>
+      <input id="filter" type="search" placeholder="Buscar em tudo" aria-label="Buscar em todo o catálogo" data-focus>
+    </header>
+    <div class="body">
+      <aside id="cats" class="cats" aria-label="Categorias"></aside>
+      <section class="content">
+        <h2 id="heading"></h2>
+        <p id="status" class="status" role="status"></p>
+        <div id="grid" class="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="player" class="player" hidden>
+    <div id="p-message" class="p-message" role="status"></div>
+    <div id="p-overlay" class="p-overlay">
+      <div class="p-top">
+        <button id="p-close" class="icon" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.8v2.4H8.6l5 5L12 20l-8-8 8-8 1.6 1.8-5 5z"/></svg></button>
+        <h2 id="p-title"></h2>
+      </div>
+      <div class="p-bottom">
+        <div id="p-progress" class="p-progress">
+          <span id="p-time">0:00</span>
+          <input id="p-seek" type="range" min="0" max="1000" value="0" aria-label="Posição do vídeo" tabindex="-1">
+          <span id="p-duration">0:00</span>
+        </div>
+        <div class="p-buttons">
+          <button id="p-prev" class="icon" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19 5v14L9 12z"/></svg></button>
+          <button id="p-toggle" class="icon main" type="button" aria-label="Pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+          <button id="p-next" class="icon" type="button" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM5 5l10 7-10 7z"/></svg></button>
+          <button id="p-full" class="icon" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2.4H6.4V10H4zM14 4h6v6h-2.4V6.4H14zM4 14h2.4v3.6H10V20H4zM17.6 14H20v6h-6v-2.4h3.6z"/></svg></button>
+          <span id="p-hint" class="p-hint"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/platform.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/source.js"></script>
+  <script src="js/players.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/player-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
