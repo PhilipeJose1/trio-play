@@ -11,7 +11,6 @@
 }
 [data-section=live] { --accent: var(--live); }
 [data-section=series] { --accent: var(--series); }
-[data-section=continue] { --accent: var(--text); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { font-size: 16px; }
@@ -62,7 +61,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 
 /* Menu inicial */
 #home { display: flex; flex-direction: column; }
-#home .bar { grid-template-columns: 1fr auto auto; }
+#home .bar { grid-template-columns: 1fr auto; }
 .logo { display: flex; align-items: center; padding: 0.3rem 0.6rem 0.3rem 0.2rem; border-radius: 0.5rem; }
 .logo span { font-size: 1.35rem; margin-left: 0.5rem; white-space: nowrap; }
 .menu { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 1.4rem; padding: 1rem 2.4rem 3rem; }
@@ -115,14 +114,12 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .posters .name { min-height: 2.8em; }
 
 /* Continue assistindo */
-[data-section=continue] .cats { display: none; }
-[data-section=continue] .content { padding-left: 2.4rem; }
 .entry { display: flex; flex-direction: column; min-width: 0; }
 .entry .card { flex: 1; }
 .entry .name { margin-bottom: 0.2rem; }
 .where { margin: 0 0.8rem 0.7rem; font-size: 0.9rem; color: var(--muted); }
 .card:focus .where { color: var(--ink); }
-.seen { position: absolute; left: 0; bottom: 0; height: 0.3rem; background: var(--series); }
+.seen { position: absolute; left: 0; bottom: 0; height: 0.3rem; background: var(--accent); }
 .remove { margin-top: 0.4rem; }
 
 /* Player */
@@ -145,7 +142,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .icon.paused .i-play { display: block; }
 .p-hint { color: var(--muted); margin-left: 0.6rem; }
 .p-message { position: absolute; top: 45%; left: 0; right: 0; text-align: center; font-size: 1.3rem; text-shadow: 0 1px 6px #000; padding: 0 2rem; }
-.tv #p-full, .tv #p-close { display: none; }
+.tv #p-full, .tv #p-close, .on-android #p-full { display: none; }
 .tv .p-top h2 { margin-left: 0; }
 
 /* Tamanho mínimo que a LG recomenda na TV: 75 px em 1920x1080. */
@@ -169,8 +166,6 @@ input::placeholder { color: var(--muted); opacity: 1; }
   html:not(.tv) #filter { width: 100%; grid-column: 2; grid-row: 1; min-width: 0; }
   html:not(.tv) #catalog .bar { grid-template-columns: auto 1fr; }
   html:not(.tv) #back { grid-column: 1 / -1; justify-self: start; }
-  html:not(.tv) #home-continue { grid-column: 1 / -1; grid-row: 2; }
-  html:not(.tv) [data-section=continue] .content { padding-left: 1rem; }
   html:not(.tv) .body { flex-direction: column; }
   html:not(.tv) .cats { width: auto; display: flex; overflow-x: auto; overflow-y: hidden; padding: 0.3rem 1rem 0.6rem; }
   html:not(.tv) .cats button { width: auto; flex: none; max-width: 14rem; margin: 0 0.3rem 0 0; }

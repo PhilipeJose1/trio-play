@@ -10,6 +10,7 @@
 
   var isTv = name === 'android' ? root.AndroidTV.isTv() : name !== 'web' || /Web0S|SMART-TV|SmartTV|Tizen.*TV/i.test(ua);
   document.documentElement.classList.toggle('tv', isTv);
+  document.documentElement.classList.add('on-' + name);
   document.body.classList.toggle('native-video', name === 'tizen' || name === 'android');
 
   var KEYS = {

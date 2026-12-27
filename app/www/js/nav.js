@@ -9,6 +9,11 @@
     if (items.indexOf(current) < 0) { if (items[0]) items[0].focus(); return; }
     var from = current.getBoundingClientRect();
     var horizontal = direction === 'left' || direction === 'right';
+    // Das categorias, a direita entra sempre na lista, mesmo que as abas do topo estejam mais perto.
+    if (direction === 'right' && current.closest('.cats')) {
+      var inside = items.filter(function (el) { return el.closest('.content'); });
+      if (inside.length) items = inside;
+    }
     var best = null;
     var bestScore = Infinity;
     items.forEach(function (el) {

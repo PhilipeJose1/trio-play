@@ -82,9 +82,9 @@
   function showHome(focusKind) {
     request++;
     showScreen('home');
-    document.querySelector('#home [data-kind=' + focusKind + ']').focus();
+    document.querySelector('#menu [data-kind=' + focusKind + ']').focus();
   }
-  Array.prototype.forEach.call(document.querySelectorAll('#home [data-kind]'), function (b) {
+  Array.prototype.forEach.call($('menu').children, function (b) {
     b.addEventListener('click', function () {
       showScreen('catalog');
       openKind(b.getAttribute('data-kind'), true);
@@ -127,21 +127,17 @@
     if (focus) tab.focus();
     $('cats').textContent = '';
     $('heading').textContent = '';
-    if (kind === 'continue') {
-      request++;
-      category = { name: 'Continue assistindo' };
-      $('heading').textContent = category.name;
-      showItems(Progress.list());
-      return Promise.resolve();
-    }
+    category = null;
     clearGrid('Carregando…');
     return run(source.categories(kind), function (cats) {
       var entries = cats.concat([{ id: null, name: 'Todos' }]);
+      var first = entries[0];
+      if (kind !== 'live') entries.unshift({ history: true, name: 'Continue assistindo' });
       entries.forEach(function (cat) {
         var b = button(cat.name, function () { openCategory(cat, b); });
         $('cats').appendChild(b);
       });
-      return openCategory(entries[0], $('cats').firstChild);
+      return openCategory(first, $('cats').children[entries.indexOf(first)]);
     });
   }
   function openCategory(cat, b) {
@@ -149,6 +145,11 @@
     leaveShow();
     mark($('cats'), b);
     $('heading').textContent = cat.name;
+    if (cat.history) {
+      request++;
+      showItems(historyList());
+      return Promise.resolve();
+    }
     clearGrid('Carregando…');
     return run(source.items(kind, cat.id), showItems);
   }
@@ -209,7 +210,7 @@
     items = list;
     if (!term) drawItems();
   }
-  function drawItems() { draw(items, items.length ? '' : kind === 'continue' && !show ? 'Os filmes e séries que você assistir aparecem aqui.' : 'Esta lista está vazia.'); }
+  function drawItems() { draw(items, items.length ? '' : isHistory() ? (kind === 'movie' ? 'Os filmes' : 'As séries') + ' que você assistir aparecem aqui.' : 'Esta lista está vazia.'); }
 
   /* ---------- Busca em todo o catálogo ---------- */
   var KIND_NAMES = { movie: 'Filmes', series: 'Séries', live: 'TV ao vivo' };
@@ -251,7 +252,7 @@
     term = text;
     var mine = ++searchId;
     var failed = [];
-    var order = (kind === 'continue' ? [] : [kind]).concat(['movie', 'series', 'live'].filter(function (k) { return k !== kind; }));
+    var order = [kind].concat(['movie', 'series', 'live'].filter(function (k) { return k !== kind; }));
     $('heading').textContent = 'Resultados para “' + text + '”';
     draw([], '');
     return order.reduce(function (previous, name) {
@@ -312,7 +313,7 @@
         fragment.appendChild(title);
       }
       cards.push(card(shown[at], at));
-      fragment.appendChild(shown[at].key && shown[at].sources && isHistory() ? historyEntry(cards[at], shown[at]) : cards[at]);
+      fragment.appendChild(isHistory() ? historyEntry(cards[at], shown[at]) : cards[at]);
       if (more[at]) fragment.appendChild(moreButton(more[at]));
     }
     $('grid').appendChild(fragment);
@@ -323,7 +324,8 @@
     return b;
   }
   /* ---------- Continue assistindo ---------- */
-  function isHistory() { return kind === 'continue' && !show && !term; }
+  function isHistory() { return !!category && !!category.history && !show && !term; }
+  function historyList() { return Progress.list().filter(function (entry) { return entry.kind === kind; }); }
   function historyEntry(cardButton, entry) {
     var box = document.createElement('div');
     box.className = 'entry';
@@ -341,9 +343,9 @@
     var removeButton = button('Remover', function () {
       var at = shown.indexOf(entry);
       Progress.remove(entry.key);
-      showItems(Progress.list());
+      showItems(historyList());
       if (shown.length) focusItem(Math.min(at, shown.length - 1));
-      else document.querySelector('#tabs [data-kind=continue]').focus();
+      else currentCategory().focus();
     });
     removeButton.className = 'ghost remove';
     removeButton.setAttribute('aria-label', 'Remover ' + entry.name);
@@ -356,7 +358,7 @@
       $('status').textContent = '';
       PlayerUI.open(list, at, function (last) {
         if (!isHistory()) return;
-        showItems(Progress.list());
+        showItems(historyList());
         var key = Progress.keyOf(last);
         focusItem(Math.max(0, shown.findIndex(function (it) { return it.key === key; })));
       }, from);
